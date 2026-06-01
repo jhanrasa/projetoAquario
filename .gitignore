@@ -1,0 +1,37 @@
+# Ambientes Virtuais Python
+venv/
+env/
+.env
+.venv/
+
+# Caches e compilados Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Arquivos do Ultralytics YOLO
+runs/
+yolov8n.pt
+
+# Datasets (Não suba as imagens e anotações para o GitHub)
+dataset_aquarium/
+meu_dataset/
+*.cache
+
+# Modelos treinados (Arquivos .pt costumam ser grandes, caso queira versionar, remova esta linha)
+models/*.pt
+*.pt
+
+# Vídeos e Imagens de teste locais
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.jpg
+*.jpeg
+*.png
+
+# Arquivos do SO
+.DS_Store
+Thumbs.db

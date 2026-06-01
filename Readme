@@ -1,0 +1,90 @@
+# 🐠 Detecção de Vida Marinha com YOLOv8
+
+Um projeto focado em treinar um modelo de visão computacional customizado (YOLOv8) para detectar e classificar vida marinha, como peixes, tubarões, pinguins e arraias.
+
+Este projeto utiliza um modelo base leve (`yolov8n.pt`) e faz o *Fine-Tuning* com um dataset de imagens rotuladas, sendo capaz de realizar inferências em vídeos e aplicar *bounding boxes* nos animais identificados.
+
+---
+
+## 📌 Funcionalidades
+
+* **Treinamento Customizado:** Treinamento de uma rede neural YOLOv8 adaptada para um dataset específico de aquário/vida marinha.
+* **Gerenciamento Automático de Diretórios:** Scripts configurados com a biblioteca `pathlib` para identificar dinamicamente a raiz do projeto, independentemente do sistema operacional.
+* **Análise de Desempenho:** Geração automática de gráficos de perdas (Loss) e precisão (mAP) do treinamento.
+* **Inferência em Vídeo:** Aplicação do modelo treinado (`modelo_aquario.pt`) diretamente em vídeos `.mp4`.
+
+---
+
+## 📂 Estrutura do Projeto
+
+A arquitetura de pastas esperada para que o notebook funcione corretamente é:
+
+```text
+projeto-yolo-marinho/
+├── notebooks/
+│   └── 09-prof-saulo-treinamento-customizado-yolo.ipynb  # Notebook principal de treino/inferência
+├── meu_dataset/         # (Adicionado via Roboflow ou download)
+│   ├── data.yaml        # Configuração das classes (mapa do dataset)
+│   ├── train/           # Imagens e labels de treinamento
+│   └── valid/           # Imagens e labels de validação
+├── models/              # Diretório onde o melhor modelo (modelo_aquario.pt) é salvo
+├── runs/                # Criado automaticamente pelo Ultralytics para salvar logs, gráficos e inferências
+├── .gitignore           # Ignora arquivos pesados (datasets, vídeos, modelos)
+└── README.md
+
+
+1. Pré-requisitos
+Certifique-se de ter o Python (3.10+ recomendado) instalado. Para gerenciar os pacotes, é recomendável criar um ambiente virtual (venv).
+
+2. Instalação das Dependências
+Instale os pacotes principais utilizados no notebook:
+
+Bash
+pip install ultralytics torch torchvision torchaudio jupyter ipykernel
+Nota: O projeto pode ser rodado em CPU, mas utilizar uma máquina com GPU e suporte a CUDA reduzirá drasticamente o tempo de treinamento.
+
+3. Preparando o Dataset
+Baixe o dataset de vida marinha desejado.
+
+Extraia o conteúdo na pasta meu_dataset/ na raiz do projeto.
+
+Certifique-se de que o arquivo meu_dataset/data.yaml aponta corretamente para os diretórios train/ e valid/.
+
+4. Executando o Notebook
+Inicie o Jupyter Notebook ou abra o repositório em uma IDE como o VS Code:
+
+Bash
+jupyter notebook
+Abra o arquivo notebooks/09-prof-saulo-treinamento-customizado-yolo.ipynb.
+
+Execute as células sequencialmente. O código irá:
+
+Localizar e validar o data.yaml.
+
+Baixar o modelo base yolov8n.pt.
+
+Iniciar o treinamento por 5 épocas.
+
+Gerar gráficos de resultado na pasta runs/detect/aquario_yolo.
+
+Realizar a inferência em um vídeo de teste (é necessário ajustar o caminho do vídeo na célula de inferência para um arquivo existente na sua máquina).
+
+Exportar o modelo final treinado para a pasta models/modelo_aquario.pt.
+
+📊 Configurações do Treinamento
+O modelo foi configurado com os seguintes hiperparâmetros no treinamento padrão:
+
+Modelo Base: YOLOv8 Nano (yolov8n.pt)
+
+Épocas (epochs): 5
+
+Tamanho da Imagem (imgsz): 416
+
+Tamanho do Lote (batch): 2
+
+Otimizador: AdamW (optimizer=auto)
+
+👨‍💻 Autores
+Aluno: Jean
+
+Base do Treinamento: Prof. Saulo
