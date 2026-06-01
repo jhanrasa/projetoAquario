@@ -1,0 +1,14 @@
+path: c:\Users\jean\Desktop\Faculdade\Saulo\proj\meu_dataset
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 7
+names: ['fish', 'jellyfish', 'penguin', 'puffin', 'shark', 'starfish', 'stingray']
+
+roboflow:
+  workspace: anirudh-narang-x0bxl
+  project: aquarium-fy5to
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/anirudh-narang-x0bxl/aquarium-fy5to/dataset/1
